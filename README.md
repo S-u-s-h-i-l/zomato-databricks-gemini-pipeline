@@ -2,7 +2,9 @@
 
 An end-to-end **Data Engineering & AI** project re-architecting the Zomato analytics pipeline on **Databricks Free Edition**, **Delta Lake**, **Unity Catalog**, **`dbt-databricks`**, and the **Google Gemini API** — built completely on free tiers.
 
-> Inspired by Darshil Parmar's *Zomato AI Data Analytics* reference architecture (originally Snowflake + OpenAI), re-engineered from scratch on Databricks + Gemini.
+> Inspired by Darshil Parmar's _Zomato AI Data Analytics_ reference architecture (originally Snowflake + OpenAI), re-engineered from scratch on Databricks + Gemini.
+>
+> 📖 **Step-by-step guide:** See [`docs/index.md`](docs/index.md) (structured for GitHub Pages!).
 
 ---
 
@@ -78,10 +80,26 @@ zomato-databricks-gemini-pipeline/
 
 ---
 
+## Dataset
+
+All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `/Volumes/zomato/bronze/raw_data`:
+
+| File | Size | Bronze Delta Table |
+| :--- | :--- | :--- |
+| `food.csv` | 16.41 MB | `zomato.bronze.food` |
+| `menu.csv` | 62.78 MB | `zomato.bronze.menu` |
+| `order_items.csv` | 910.87 MB | `zomato.bronze.order_items` |
+| `orders.csv` | 1.24 GB | `zomato.bronze.orders` |
+| `restaurant.csv` | 44.57 MB | `zomato.bronze.restaurant` |
+| `reviews.csv` | 24.23 MB | `zomato.bronze.reviews` |
+| `users.csv` | 10.72 MB | `zomato.bronze.users` |
+
+---
+
 ## Build Progress (7-Day Plan)
 
 - [x] Day 1: Project scaffold & Unity Catalog setup SQL
-- [ ] Day 1: Upload raw dataset to Unity Catalog Volume + Day 1 commit
+- [x] Day 1: Upload raw dataset to Unity Catalog Volume + Day 1 commit
 - [ ] Day 2: Load raw files into Bronze Delta tables
 - [ ] Day 3: Initialize `dbt-databricks` & build Silver staging models
 - [ ] Day 4: Build Gold marts, add `dbt` tests & lineage docs
@@ -93,4 +111,4 @@ zomato-databricks-gemini-pipeline/
 
 ## Challenges & Lessons Learned
 
-*(Document real errors you hit and how you solved them as you build — recruiters love this section!)*
+_(Document real errors you hit and how you solved them as you build — recruiters love this section!)_
