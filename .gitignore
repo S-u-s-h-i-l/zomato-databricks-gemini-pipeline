@@ -1,0 +1,38 @@
+# Environment & Secrets (NEVER commit these)
+.env
+profiles.yml
+*.pem
+*.key
+*.json.key
+credentials/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Data (keep raw data out of Git)
+data/*
+!data/.gitkeep
+*.csv
+*.parquet
+*.sqlite
+*.db
+
+# dbt artifacts
+dbt_zomato/target/
+dbt_zomato/dbt_packages/
+dbt_zomato/logs/
+
+# Vector stores / local caches
+chroma_db/
+faiss_index/
+
+# IDE & OS
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+dbt-databricks
+databricks-sql-connector
+python-dotenv
+pandas
+google-genai
