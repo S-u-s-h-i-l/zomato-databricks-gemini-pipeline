@@ -84,15 +84,15 @@ zomato-databricks-gemini-pipeline/
 
 All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `/Volumes/zomato/bronze/raw_data`:
 
-| File | Size | Bronze Delta Table |
-| :--- | :--- | :--- |
-| `food.csv` | 16.41 MB | `zomato.bronze.food` |
-| `menu.csv` | 62.78 MB | `zomato.bronze.menu` |
+| File              | Size      | Bronze Delta Table          |
+| :---------------- | :-------- | :-------------------------- |
+| `food.csv`        | 16.41 MB  | `zomato.bronze.food`        |
+| `menu.csv`        | 62.78 MB  | `zomato.bronze.menu`        |
 | `order_items.csv` | 910.87 MB | `zomato.bronze.order_items` |
-| `orders.csv` | 1.24 GB | `zomato.bronze.orders` |
-| `restaurant.csv` | 44.57 MB | `zomato.bronze.restaurant` |
-| `reviews.csv` | 24.23 MB | `zomato.bronze.reviews` |
-| `users.csv` | 10.72 MB | `zomato.bronze.users` |
+| `orders.csv`      | 1.24 GB   | `zomato.bronze.orders`      |
+| `restaurant.csv`  | 44.57 MB  | `zomato.bronze.restaurant`  |
+| `reviews.csv`     | 24.23 MB  | `zomato.bronze.reviews`     |
+| `users.csv`       | 10.72 MB  | `zomato.bronze.users`       |
 
 ---
 
@@ -110,5 +110,3 @@ All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `
 ---
 
 ## Challenges & Lessons Learned
-
-_(Document real errors you hit and how you solved them as you build — recruiters love this section!)_
