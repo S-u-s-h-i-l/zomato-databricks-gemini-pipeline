@@ -10,6 +10,8 @@ An end-to-end **Data Engineering & AI** project re-architecting the Zomato analy
 
 ## Architecture
 
+![Zomato AI Data Engineering Pipeline Architecture (Databricks + dbt + Gemini)](docs/images/architecture-diagram.jpg)
+
 ```text
 Raw Dataset (CSV/JSON)
         │
@@ -84,15 +86,16 @@ zomato-databricks-gemini-pipeline/
 
 All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `/Volumes/zomato/bronze/raw_data`:
 
-| File              | Size      | Bronze Delta Table          |
-| :---------------- | :-------- | :-------------------------- |
-| `food.csv`        | 16.41 MB  | `zomato.bronze.food`        |
-| `menu.csv`        | 62.78 MB  | `zomato.bronze.menu`        |
-| `order_items.csv` | 910.87 MB | `zomato.bronze.order_items` |
-| `orders.csv`      | 1.24 GB   | `zomato.bronze.orders`      |
-| `restaurant.csv`  | 44.57 MB  | `zomato.bronze.restaurant`  |
-| `reviews.csv`     | 24.23 MB  | `zomato.bronze.reviews`     |
-| `users.csv`       | 10.72 MB  | `zomato.bronze.users`       |
+| File              | Size      | Bronze Delta Table          | Verified Rows |
+| :---------------- | :-------- | :-------------------------- | ------------: |
+| `food.csv`        | 16.41 MB  | `zomato.bronze.food`        |       371,632 |
+| `menu.csv`        | 62.78 MB  | `zomato.bronze.menu`        |     1,179,936 |
+| `order_items.csv` | 910.87 MB | `zomato.bronze.order_items` |    22,998,179 |
+| `orders.csv`      | 1.24 GB   | `zomato.bronze.orders`      |    10,000,000 |
+| `restaurant.csv`  | 44.57 MB  | `zomato.bronze.restaurant`  |       148,544 |
+| `reviews.csv`     | 24.23 MB  | `zomato.bronze.reviews`     |       300,000 |
+| `users.csv`       | 10.72 MB  | `zomato.bronze.users`       |       100,000 |
+| **Total**         | **~2.3 GB** | **7 Bronze Delta tables** | **35,098,291** |
 
 ---
 
@@ -100,7 +103,7 @@ All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `
 
 - [x] Day 1: Project scaffold & Unity Catalog setup SQL
 - [x] Day 1: Upload raw dataset to Unity Catalog Volume + Day 1 commit
-- [ ] Day 2: Load raw files into Bronze Delta tables
+- [x] Day 2: Load raw files into Bronze Delta tables (35,098,291 rows verified!)
 - [ ] Day 3: Initialize `dbt-databricks` & build Silver staging models
 - [ ] Day 4: Build Gold marts, add `dbt` tests & lineage docs
 - [ ] Day 5: Pipeline orchestration
@@ -110,3 +113,8 @@ All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `
 ---
 
 ## Challenges & Lessons Learned
+
+### Day 2 — `DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES` on `users.csv`
+- **Problem:** Loading `users.csv` into Delta Lake failed because 4 raw CSV headers contained spaces (`Marital Status`, `Monthly Income`, `Educational Qualifications`, `Family size`). Unlike Snowflake, Delta Lake blocks spaces and special characters in column names by default.
+- **Fix:** Enabled **Delta Column Mapping** (`TBLPROPERTIES ('delta.columnMapping.mode' = 'name')`) on `zomato.bronze.users` to keep the Bronze layer faithfully raw. Standardized `snake_case` renaming will happen cleanly inside **Silver (`dbt-databricks`)** models on Day 3.
+- **Full write-up & screenshot:** See [`docs/day-02-bronze-ingestion.md`](docs/day-02-bronze-ingestion.md).

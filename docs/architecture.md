@@ -2,6 +2,8 @@
 
 ## Pipeline Flow
 
+![Zomato AI Data Engineering Pipeline Architecture (Databricks + dbt + Gemini)](images/architecture-diagram.jpg)
+
 ```mermaid
 flowchart LR
     A["Raw CSV Files (~2.3 GB)"] --> B["Unity Catalog Volume<br/>zomato.bronze.raw_data"]

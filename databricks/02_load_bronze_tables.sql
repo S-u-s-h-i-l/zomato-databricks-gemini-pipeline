@@ -56,7 +56,11 @@ FROM read_files(
 );
 
 -- 4. Users (10.72 MB)
-CREATE OR REPLACE TABLE zomato.bronze.users AS
+-- Note: users.csv has spaces in column names (`Marital Status`, `Monthly Income`,
+-- `Educational Qualifications`, `Family size`). Delta Lake rejects spaces by default,
+-- so we enable Column Mapping to keep Bronze raw and rename them to snake_case in dbt Silver.
+CREATE OR REPLACE TABLE zomato.bronze.users
+TBLPROPERTIES ('delta.columnMapping.mode' = 'name') AS
 SELECT
   *,
   _metadata.file_path AS _source_file,
