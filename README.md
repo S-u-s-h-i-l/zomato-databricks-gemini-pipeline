@@ -65,15 +65,23 @@ dbt-databricks (Silver Staging → Gold Facts, Dimensions & Marts + Tests & Line
 ```text
 zomato-databricks-gemini-pipeline/
 ├── data/                   # Local raw dataset files (gitignored)
-├── databricks/             # Unity Catalog & Bronze ingestion SQL/notebooks
+├── databricks/
+│   ├── 01_unity_catalog_setup.sql
+│   ├── 02_load_bronze_tables.sql
+│   └── 03_inspect_bronze_schemas.sql
 ├── ingestion/              # Python/PySpark ingestion scripts
-├── dbt_zomato/             # dbt-databricks project (staging, gold marts, tests)
+├── dbt_zomato/
+│   ├── dbt_project.yml     # dbt project config (silver views, gold Delta tables)
+│   ├── profiles.yml.example# Placeholder connection template
+│   ├── macros/             # generate_schema_name.sql
+│   └── models/
+│       └── staging/        # _sources.yml + 7 Silver stg_*.sql views
 ├── orchestration/          # Airflow DAGs or Databricks Workflow configs
 ├── ai_layer/
 │   ├── enrichment/         # AI Layer 1: Gemini structured review enrichment
 │   ├── rag_chatbot/        # AI Layer 2: RAG chatbot over reviews
 │   └── text_to_sql/        # AI Layer 3: Text-to-SQL against Databricks Gold layer
-├── docs/                   # Architecture diagrams & screenshots
+├── docs/                   # Step-by-step guide (GitHub Pages ready) & screenshots
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
