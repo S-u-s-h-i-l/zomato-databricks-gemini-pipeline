@@ -23,6 +23,7 @@ data/*
 *.db
 
 # dbt artifacts
+logs/
 dbt_zomato/target/
 dbt_zomato/dbt_packages/
 dbt_zomato/logs/

@@ -1,0 +1,15 @@
+# Copy this file to ~/.dbt/profiles.yml (Windows Git Bash: mkdir -p ~/.dbt && cp dbt_zomato/profiles.yml.example ~/.dbt/profiles.yml)
+# Replace the placeholder values with the ones from your local .env file.
+# NEVER commit a real profiles.yml to Git!
+
+dbt_zomato:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      catalog: zomato
+      schema: silver
+      host: your-workspace.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/your-warehouse-id
+      token: your-databricks-personal-access-token
+      threads: 4

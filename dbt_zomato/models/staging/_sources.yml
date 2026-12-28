@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: bronze
+    catalog: zomato
+    schema: bronze
+    description: "Raw Delta Lake tables ingested from /Volumes/zomato/bronze/raw_data/"
+    tables:
+      - name: food
+        description: "Raw food item catalog (371,632 rows)"
+      - name: menu
+        description: "Raw restaurant menu mappings and prices (1,179,936 rows)"
+      - name: restaurant
+        description: "Raw restaurant metadata (148,544 rows)"
+      - name: users
+        description: "Raw user profiles (100,000 rows; Delta Column Mapping enabled for spaced headers)"
+      - name: reviews
+        description: "Raw customer reviews for Gemini AI enrichment & RAG (300,000 rows)"
+      - name: order_items
+        description: "Raw line items per order (22,998,179 rows)"
+      - name: orders
+        description: "Raw food delivery orders (10,000,000 rows)"

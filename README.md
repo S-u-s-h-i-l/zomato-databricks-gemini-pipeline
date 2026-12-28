@@ -104,7 +104,7 @@ All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `
 - [x] Day 1: Project scaffold & Unity Catalog setup SQL
 - [x] Day 1: Upload raw dataset to Unity Catalog Volume + Day 1 commit
 - [x] Day 2: Load raw files into Bronze Delta tables (35,098,291 rows verified!)
-- [ ] Day 3: Initialize `dbt-databricks` & build Silver staging models
+- [x] Day 3: Initialize `dbt-databricks` & build Silver staging models (`PASS=7 ERROR=0` in `20.86s`)
 - [ ] Day 4: Build Gold marts, add `dbt` tests & lineage docs
 - [ ] Day 5: Pipeline orchestration
 - [ ] Day 6: Gemini Review Enrichment & RAG Chatbot

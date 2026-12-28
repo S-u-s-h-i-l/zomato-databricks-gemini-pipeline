@@ -1,0 +1,27 @@
+name: 'dbt_zomato'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_zomato'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_zomato:
+    # Silver layer: cleaned, typed, snake_case staging models
+    staging:
+      +schema: silver
+      +materialized: view
+    # Gold layer (Day 4): business facts, dimensions & marts
+    marts:
+      +schema: gold
+      +materialized: table
