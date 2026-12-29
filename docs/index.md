@@ -17,7 +17,7 @@ Build an end-to-end **Data Engineering & AI** pipeline for **\$0** using:
 2. [Day 1 — Setup, Unity Catalog & Raw Data Upload](day-01-setup.md) ✅
 3. [Day 2 — Loading Bronze Delta Tables](day-02-bronze-ingestion.md) ✅
 4. [Day 3 — `dbt-databricks` & Silver Staging](day-03-dbt-silver.md) ✅
-5. Day 4 — Gold Layer Marts, Tests & Lineage *(next up)* ⏳
-6. Day 5 — Pipeline Orchestration *(coming soon)*
+5. [Day 4 — Gold Layer Marts, Tests & Lineage](day-04-dbt-gold.md) ✅
+6. Day 5 — Pipeline Orchestration *(next up)* ⏳
 7. Day 6 — Gemini Review Enrichment & RAG Chatbot *(coming soon)*
 8. Day 7 — Gemini Text-to-SQL & Final Demo *(coming soon)*

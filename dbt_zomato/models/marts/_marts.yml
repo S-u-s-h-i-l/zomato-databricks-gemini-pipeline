@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "Clean Gold user dimension (password excluded in Silver)."
+    columns:
+      - name: user_id
+        description: "Primary key for users."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_restaurants
+    description: "Clean Gold restaurant dimension with parsed numeric rating and cost_for_two."
+    columns:
+      - name: restaurant_id
+        description: "Primary key for restaurants."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_food
+    description: "Clean Gold food item dimension."
+    columns:
+      - name: food_id
+        description: "Primary key for food items."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_menu
+    description: "Clean Gold menu catalog mapping restaurants to food items with parsed numeric prices. Grain: (menu_id, restaurant_id, food_id)."
+    columns:
+      - name: menu_entry_key
+        description: "Surrogate key (MD5 hash of menu_id, restaurant_id, food_id) representing the true unique grain."
+        tests:
+          - unique
+          - not_null
+      - name: menu_id
+        description: "Source menu identifier (not unique alone — one menu_id can list multiple food_ids)."
+        tests:
+          - not_null
+      - name: restaurant_id
+        description: "Foreign key to dim_restaurants."
+        tests:
+          - not_null
+      - name: food_id
+        description: "Foreign key to dim_food."
+        tests:
+          - not_null
+
+  - name: fct_orders
+    description: "Order-level Gold fact table (10M rows)."
+    columns:
+      - name: order_id
+        description: "Primary key for orders."
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Foreign key to dim_users."
+        tests:
+          - not_null
+      - name: restaurant_id
+        description: "Foreign key to dim_restaurants."
+        tests:
+          - not_null
+
+  - name: fct_order_items
+    description: "Item-level Gold fact table (~23M rows)."
+    columns:
+      - name: order_item_id
+        description: "Primary key for order line items."
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Foreign key to fct_orders."
+        tests:
+          - not_null
+      - name: food_id
+        description: "Foreign key to dim_food."
+        tests:
+          - not_null
+
+  - name: mart_restaurant_performance
+    description: "Pre-aggregated Gold business mart summarizing orders, revenue, AOV, delivery time, and ratings per restaurant."
+    columns:
+      - name: restaurant_id
+        description: "Restaurant identifier."
+        tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Total distinct orders placed at the restaurant."
+        tests:
+          - not_null

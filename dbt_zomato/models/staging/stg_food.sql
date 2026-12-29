@@ -1,5 +1,6 @@
 -- Silver staging model: food catalog
--- Renames keys consistently and trims text fields.
+-- Renames keys consistently, trims text fields, and filters out 71 malformed/shifted
+-- raw CSV rows where 'Veg'/'Non-veg' landed in `f_id` with NULL `item` (caught by dbt test!).
 
 SELECT
     TRIM(f_id) AS food_id,
@@ -9,3 +10,4 @@ SELECT
     _ingested_at
 FROM {{ source('bronze', 'food') }}
 WHERE f_id IS NOT NULL
+  AND item IS NOT NULL

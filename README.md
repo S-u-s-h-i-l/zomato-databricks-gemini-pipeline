@@ -113,7 +113,7 @@ All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `
 - [x] Day 1: Upload raw dataset to Unity Catalog Volume + Day 1 commit
 - [x] Day 2: Load raw files into Bronze Delta tables (35,098,291 rows verified!)
 - [x] Day 3: Initialize `dbt-databricks` & build Silver staging models (`PASS=7 ERROR=0` in `20.86s`)
-- [ ] Day 4: Build Gold marts, add `dbt` tests & lineage docs
+- [x] Day 4: Build Gold marts (7 Delta tables), add `dbt` tests (fixed `food.csv` + `dim_menu` grain → 22/22 PASS) & lineage docs
 - [ ] Day 5: Pipeline orchestration
 - [ ] Day 6: Gemini Review Enrichment & RAG Chatbot
 - [ ] Day 7: Gemini Text-to-SQL, README polish & demo
@@ -121,6 +121,19 @@ All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `
 ---
 
 ## Challenges & Lessons Learned
+
+### Day 4 — `dbt test` Caught 131,361 Non-Unique `menu_id`s in `dim_menu`
+- **Problem:** Adding `dim_menu` triggered `unique_dim_menu_menu_id` failures on 131,361 `menu_id` values. Inspecting the data proved `menu_id` wasn't the primary key — each `menu_id` mapped to **multiple distinct `food_id`s** within the same restaurant.
+- **Fix:** Avoided blindly deduplicating (which would have silently dropped 131K valid items!). Instead, kept all 1,179,936 rows and created a deterministic surrogate key `MD5(CONCAT_WS('|', menu_id, CAST(restaurant_id AS STRING), food_id)) AS menu_entry_key`. All **22/22 Gold tests PASS**.
+
+---
+
+### Day 4 — `dbt test` Caught 71 Malformed CSV Rows in `food.csv`
+- **Problem:** Running `dbt test` on the Gold layer passed 16/17 tests, but `unique_dim_food_food_id` failed with 2 duplicate keys. Inspecting them revealed **71 shifted raw CSV rows** where `'Veg'` (39 rows) and `'Non-veg'` (32 rows) landed inside `food_id` with `NULL` item names.
+- **Fix:** Added `AND item IS NOT NULL` in `stg_food.sql` to filter out the malformed rows cleanly in Silver before promoting to `gold.dim_food`, preventing join fan-out and garbage keys in dashboards/Text-to-SQL.
+- **Full write-up:** See [`docs/day-04-dbt-gold.md`](docs/day-04-dbt-gold.md).
+
+---
 
 ### Day 2 — `DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES` on `users.csv`
 - **Problem:** Loading `users.csv` into Delta Lake failed because 4 raw CSV headers contained spaces (`Marital Status`, `Monthly Income`, `Educational Qualifications`, `Family size`). Unlike Snowflake, Delta Lake blocks spaces and special characters in column names by default.
