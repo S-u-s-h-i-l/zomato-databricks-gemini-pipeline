@@ -1,0 +1,49 @@
+{
+  "name": "zomato_medallion_job",
+  "description": "Reloads all 7 Zomato Bronze Delta tables (~35.1M rows) and verifies row counts on Databricks Serverless SQL Warehouse.",
+  "email_notifications": {
+    "no_alert_for_skipped_runs": false
+  },
+  "webhook_notifications": {},
+  "timeout_seconds": 0,
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "load_bronze_tables",
+      "run_if": "ALL_SUCCESS",
+      "sql_task": {
+        "query": {
+          "query_id": "<YOUR_LOAD_BRONZE_QUERY_ID>"
+        },
+        "warehouse_id": "<YOUR_SQL_WAREHOUSE_ID>"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {},
+      "disabled": false
+    },
+    {
+      "task_key": "verify_bronze_row_counts",
+      "depends_on": [
+        {
+          "task_key": "load_bronze_tables"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "sql_task": {
+        "query": {
+          "query_id": "<YOUR_VERIFY_COUNTS_QUERY_ID>"
+        },
+        "warehouse_id": "<YOUR_SQL_WAREHOUSE_ID>"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "disabled": false
+    }
+  ],
+  "queue": {
+    "enabled": true
+  },
+  "performance_target": "PERFORMANCE_OPTIMIZED",
+  "parent_path": "/Workspace/Users/<YOUR_DATABRICKS_EMAIL>"
+}

@@ -35,7 +35,7 @@ dbt-databricks (Silver Staging → Gold Facts, Dimensions & Marts + Tests & Line
 
 - **Lakehouse Platform:** Databricks Free Edition (Serverless SQL Warehouse, Unity Catalog, Delta Lake)
 - **Transformations & Data Quality:** `dbt-databricks` (Medallion Architecture, tests, docs, lineage)
-- **Orchestration:** Apache Airflow (Docker) or Databricks Workflows
+- **Orchestration:** Databricks Workflows (`Jobs & Pipelines`)
 - **AI / LLM Layer:** Google Gemini API (`google-genai` SDK)
 - **Language & Tooling:** Python 3.10+, SQL, VS Code, Git & GitHub
 
@@ -114,7 +114,7 @@ All 7 raw CSV files (~2.3 GB total) are staged inside the Unity Catalog Volume `
 - [x] Day 2: Load raw files into Bronze Delta tables (35,098,291 rows verified!)
 - [x] Day 3: Initialize `dbt-databricks` & build Silver staging models (`PASS=7 ERROR=0` in `20.86s`)
 - [x] Day 4: Build Gold marts (7 Delta tables), add `dbt` tests (fixed `food.csv` + `dim_menu` grain → 22/22 PASS) & lineage docs
-- [ ] Day 5: Pipeline orchestration
+- [x] Day 5: Pipeline orchestration (Databricks Workflows — `zomato_medallion_job` green in `1m 54s`)
 - [ ] Day 6: Gemini Review Enrichment & RAG Chatbot
 - [ ] Day 7: Gemini Text-to-SQL, README polish & demo
 
